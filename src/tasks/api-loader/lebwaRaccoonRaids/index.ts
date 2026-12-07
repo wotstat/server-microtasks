@@ -36,6 +36,12 @@ export async function load() {
       values: reports,
       format: 'JSONEachRow',
     })
+
+    try {
+      await clickhouse.command({ query: 'system refresh view WOT.lebwa_raccoon_raids_mv' })
+    } catch (error) {
+      console.error('[lebwa-raccoon-raids] Failed to refresh LebwaRaccoonRaids after insert', error)
+    }
   }
 
   const unresolved = reports.filter(report => report.parseError).length
