@@ -10,5 +10,6 @@ declare module 'bun' {
     readonly AWS_BUCKET: string;
     readonly APPLICATION_ID_LESTA: string;
     readonly APPLICATION_ID_WG: string;
+    readonly LEBWA_RACCOON_RAIDS_TOKEN?: string;
   }
 }

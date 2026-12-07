@@ -1,5 +1,6 @@
 import { load as loadComp7Leaderboard } from './comp7Leaderboard/leaderboard'
 import { load as loadGoldwagon } from './goldwagon/loaderGoldwagon'
+import { load as loadLebwaRaccoonRaids } from './lebwaRaccoonRaids'
 import { setup as setupResourceWell } from './resourceWell'
 
 export type LoaderResult = {
@@ -47,4 +48,6 @@ export async function setup() {
   for (const [region, baseUrl] of Object.entries(REGION_URLS)) {
     await loadTask(() => loadComp7Leaderboard(region, baseUrl), `leaderboard_${region}`)
   }
+
+  await loadTask(() => loadLebwaRaccoonRaids(), 'Lebwa raccoon raids')
 }
