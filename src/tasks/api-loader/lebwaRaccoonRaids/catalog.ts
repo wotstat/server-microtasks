@@ -1,3 +1,5 @@
+import vehicleCatalog from './vehicleTags.ru.json'
+
 // RU 1.47 (#2333) item definitions and the tags emitted by OnRaccoonRaidReward.
 export const items = new Map<string, readonly [kind: 'item' | 'crewBook', tag: string]>([
   ['286', ['crewBook', 'brochure:ussr']],
@@ -66,12 +68,7 @@ export const lootboxes = new Map([
   ['lootBox:400092', 'ny_2027_tanks'],
 ])
 
-export const vehicles = new Map([
-  ['31745', 'ussr:R177_ISU_152K_BL10'],
-  ['57377', 'usa:A111_T25_Pilot'],
-  ['58449', 'uk:GB101_FV1066_Senlac'],
-  ['60417', 'ussr:R115_IS-3_auto'],
-])
+export const vehicles: ReadonlyMap<string, string> = new Map(Object.entries(vehicleCatalog.tags))
 
 export const customizations = new Map([
   ['projection_decal:31542', '#vehicle_customization:NY27_Decal_07_147/name'],
