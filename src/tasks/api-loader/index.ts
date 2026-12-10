@@ -1,6 +1,7 @@
 import { load as loadComp7Leaderboard } from './comp7Leaderboard/leaderboard'
 import { load as loadGoldwagon } from './goldwagon/loaderGoldwagon'
 import { load as loadLebwaRaccoonRaids } from './lebwaRaccoonRaids'
+import { load as loadRaccoonRecipeChanges } from './raccoonRecipeChanges'
 import { setup as setupResourceWell } from './resourceWell'
 
 export type LoaderResult = {
@@ -50,4 +51,5 @@ export async function setup() {
   }
 
   await loadTask(() => loadLebwaRaccoonRaids(), 'Lebwa raccoon raids')
+  await loadTask(() => loadRaccoonRecipeChanges(), 'raccoon recipe changes')
 }
