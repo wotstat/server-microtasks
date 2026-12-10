@@ -32,13 +32,13 @@ export async function load() {
 
   if (reports.length) {
     await clickhouse.insert({
-      table: 'WOT.LebwaRaccoonRaidReports',
+      table: 'RaccoonRecipes.LebwaRaccoonRaidReports',
       values: reports,
       format: 'JSONEachRow',
     })
 
     try {
-      await clickhouse.command({ query: 'system refresh view WOT.lebwa_raccoon_raids_mv' })
+      await clickhouse.command({ query: 'system refresh view RaccoonRecipes.lebwa_raccoon_raids_mv' })
     } catch (error) {
       console.error('[lebwa-raccoon-raids] Failed to refresh LebwaRaccoonRaids after insert', error)
     }
