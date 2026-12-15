@@ -1,51 +1,39 @@
 import { clickhouse } from '@/db'
-import { LoaderResult } from '..'
 
 const ONE_SECOND = 1000
 const ONE_MINUTE = 60 * ONE_SECOND
-const ONE_HOUR = 60 * ONE_MINUTE
-const ONE_DAY = 24 * ONE_HOUR
-
 
 const skipUntilByRegion = new Map<string, number>()
+
+function handleError(region: string, error: unknown) {
+  skipUntilByRegion.set(region, Date.now() + ONE_MINUTE)
+
+  if (typeof error === 'string' && (error.includes('event_expired') || error.includes('event_not_started'))) return
+  console.error(`Error loading goldwagon balance for region ${region}:`, error)
+}
 
 export async function load(region: string, baseUrl: string) {
   if (region != 'RU' && region != 'RPT') return
 
   if (skipUntilByRegion.has(region) && skipUntilByRegion.get(region)! > Date.now()) return
 
-  const balance = await fetch(`${baseUrl}/goldwagon/api/balance`)
+  let balance: number
+  try {
+    const response = await fetch(`${baseUrl}/goldwagon/api/balance`)
+    if (!response.ok) return handleError(region, await response.text())
 
-  if (!balance.ok) {
-    const balanceText = await balance.text()
-    const skipLog =
-      balanceText.includes('event_expired') ||
-      balanceText.includes('event_not_started')
-
-    if (!skipLog) console.error(`Error loading goldwagon balance for region ${region}:`, balanceText)
-
-    skipUntilByRegion.set(region, Date.now() + ONE_MINUTE)
-    return
-  }
-
-  const balanceData = await balance.json() as { balance: number } | { error: string }
-
-  if ('error' in balanceData) {
-    const skipLog =
-      balanceData.error.includes('event_expired') ||
-      balanceData.error.includes('event_not_started')
-
-    if (!skipLog) console.error(`Error loading goldwagon balance for region ${region}:`, balanceData.error)
-
-    skipUntilByRegion.set(region, Date.now() + ONE_MINUTE)
-    return
+    const data = await response.json() as { balance: number } | { error: string }
+    if ('error' in data) return handleError(region, data.error)
+    balance = data.balance
+  } catch (error) {
+    return handleError(region, error)
   }
 
   await clickhouse.insert({
     table: 'WOT.GoldWagonHistory',
     values: [{
       region,
-      balance: balanceData.balance,
+      balance,
       dateTime: Date.now() / 1000
     }],
     format: 'JSONEachRow'
