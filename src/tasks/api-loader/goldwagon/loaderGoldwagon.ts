@@ -9,6 +9,7 @@ function handleError(region: string, error: unknown) {
   skipUntilByRegion.set(region, Date.now() + ONE_MINUTE)
 
   if (typeof error === 'string' && (error.includes('event_expired') || error.includes('event_not_started'))) return
+  if (region === 'RPT' && error instanceof Error && 'code' in error && error.code === 'CERT_HAS_EXPIRED') return
   console.error(`Error loading goldwagon balance for region ${region}:`, error)
 }
 
