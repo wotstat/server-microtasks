@@ -71,6 +71,7 @@ export const lootboxes = new Map([
 export const vehicles: ReadonlyMap<string, string> = new Map(Object.entries(vehicleCatalog.tags))
 
 export const customizations = new Map([
+  ['projection_decal:31541', '#vehicle_customization:NY27_Decal_06_147/name'],
   ['projection_decal:31542', '#vehicle_customization:NY27_Decal_07_147/name'],
   ['projection_decal:31543', '#vehicle_customization:NY27_Decal_08_147/name'],
 ])
